@@ -1,6 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Karla:ital,wght@0,200..800;1,200..800&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Winky+Rough:ital,wght@0,300..900;1,300..900&display=swap"
+      rel="stylesheet"
+    />
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <!-- displays site properly based on user's device -->
@@ -25,13 +31,16 @@
       }
 
       header {
-        font-size: xx-large;
+        font-family: "Karla", sans-serif;
         font-weight: 600;
+        font-size: xx-large;
       }
 
       body {
         background-color: hsl(170, 24%, 80%);
         font-size: 16px;
+        font-family: "Karla", sans-serif;
+        font-weight: 300;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -40,18 +49,18 @@
       }
 
       .container {
-        max-width: 600px;
-        width: 100%;
-        padding: 24px;
+        max-width: 500px;
+        margin: auto;
+        width: 90%;
         box-sizing: border-box;
-        border-radius: 30px;
+        border-radius: 16px;
       }
 
       .contact-form {
         display: flex;
         flex-direction: column;
         padding: 40px;
-        gap: 12px;
+        gap: 20px;
         background-color: hsl(180, 18%, 97%);
         align-items: stretch;
         border-radius: 16px;
@@ -61,6 +70,7 @@
         display: block;
         margin-bottom: 6px;
         font-size: 16px;
+        font-weight: 500;
       }
 
       .form-row {
@@ -74,7 +84,8 @@
       }
 
       .contact-form input[type="text"],
-      .contact-form input[type="email"] {
+      .contact-form input[type="email"],
+      .contact-form textarea {
         width: 100%;
         box-sizing: border-box;
         padding: 8px;
@@ -91,16 +102,6 @@
       input[type="checkbox"] {
         margin-right: 20px;
         margin-top: 20px;
-      }
-
-      .contact-form textarea {
-        width: 100%;
-        box-sizing: border-box;
-        padding: 8px;
-        margin-bottom: 12px;
-        display: block;
-        border-radius: 8px;
-        border: 1px solid #ccc;
       }
 
       .form-row {
@@ -139,7 +140,7 @@
         padding: 10px;
         margin-top: 30px;
         text-align: center;
-        background-color: green;
+        background-color: hsl(169, 82%, 27%);
         color: white;
         font-size: large;
         border: none;
@@ -181,34 +182,16 @@
         display: none;
       }
 
-      /* Tablet (≥ 481px) */
-      @media (min-width: 481px) {
-        body {
-          font-size: 15px;
-        }
-        .radio-options {
-          flex-direction: row;
+      /* Adjustments per screen size */
+      @media (min-width: 768px) {
+        .container {
+          max-width: 480px; /* allow card to grow slightly on tablets */
         }
       }
 
-      /* Small laptops (≥ 769px) */
-      @media (min-width: 769px) {
-        body {
-          font-size: 16px;
-        }
+      @media (min-width: 1024px) {
         .container {
-          width: 85%;
-        }
-        .form-row {
-          flex-direction: row;
-        }
-      }
-
-      /* Desktops (≥ 1025px) */
-      @media (min-width: 1025px) {
-        .container {
-          max-width: 1200px;
-          margin: 0 auto;
+          max-width: 520px; /* cap width on desktops */
         }
       }
     </style>
