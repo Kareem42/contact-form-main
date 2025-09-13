@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- displays site properly based on user's device -->
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./assets/images/favicon-32x32.png"
+    />
+
+    <title>Frontend Mentor | Contact form</title>
+    <!-- Feel free to remove these styles or customise in your own stylesheet 👍 -->
+    <style>
+      .attribution {
+        font-size: 11px;
+        text-align: center;
+        align-items: center;
+        margin: 20px;
+      }
+      .attribution a {
+        color: hsl(228, 45%, 44%);
+      }
+
+      header {
+        font-size: xx-large;
+        font-weight: 600;
+      }
+
+      body {
+        background-color: hsl(170, 24%, 80%);
+        font-size: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0;
+        min-height: 100vh;
+      }
+
+      .container {
+        max-width: 600px;
+        width: 100%;
+        padding: 24px;
+        box-sizing: border-box;
+        border-radius: 30px;
+      }
+
+      .contact-form {
+        display: flex;
+        flex-direction: column;
+        padding: 40px;
+        gap: 12px;
+        background-color: hsl(180, 18%, 97%);
+        align-items: stretch;
+        border-radius: 16px;
+        border: 1px solid #ccc;
+      }
+      .contact-form label {
+        display: block;
+        margin-bottom: 6px;
+        font-size: 16px;
+      }
+
+      .form-row {
+        display: flex;
+        gap: 12px;
+      }
+      .form-row .field {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .contact-form input[type="text"],
+      .contact-form input[type="email"] {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 8px;
+        margin-bottom: 12px;
+        display: block;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+      }
+
+      input[type="radio"] {
+        margin-right: 15px;
+      }
+
+      input[type="checkbox"] {
+        margin-right: 20px;
+        margin-top: 20px;
+      }
+
+      .contact-form textarea {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 8px;
+        margin-bottom: 12px;
+        display: block;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+      }
+
+      .form-row {
+        display: flex;
+        gap: 12px;
+        margin-top: 12px;
+      }
+
+      .form-row .field {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .radio-options {
+        display: flex;
+        gap: 12px;
+      }
+
+      .radio-option {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        cursor: pointer;
+      }
+
+      .radio-option input[type="radio"] {
+        margin-right: 8px;
+      }
+
+      .submit-button {
+        width: 100%;
+        padding: 10px;
+        margin-top: 30px;
+        text-align: center;
+        background-color: green;
+        color: white;
+        font-size: large;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+      }
+
+      #toast {
+        visibility: hidden;
+        min-width: 250px;
+        background-color: #4caf50;
+        color: white;
+        text-align: center;
+        border-radius: 8px;
+        padding: 12px;
+        position: fixed;
+        z-index: 1000;
+        left: 50%;
+        bottom: 40px;
+        transform: translateX(-50%);
+        font-size: 16px;
+        opacity: 0;
+        transition: opacity 0.5s, bottom 0.5s;
+      }
+
+      #toast.show {
+        visibility: visible;
+        opacity: 1;
+        bottom: 60px;
+      }
+
+      .error {
+        color: red;
+        font-size: 0.9rem;
+        margin-top: 4px;
+        display: block;
+      }
+      .hide {
+        display: none;
+      }
+
+      /* Tablet (≥ 481px) */
+      @media (min-width: 481px) {
+        body {
+          font-size: 15px;
+        }
+        .radio-options {
+          flex-direction: row;
+        }
+      }
+
+      /* Small laptops (≥ 769px) */
+      @media (min-width: 769px) {
+        body {
+          font-size: 16px;
+        }
+        .container {
+          width: 85%;
+        }
+        .form-row {
+          flex-direction: row;
+        }
+      }
+
+      /* Desktops (≥ 1025px) */
+      @media (min-width: 1025px) {
+        .container {
+          max-width: 1200px;
+          margin: 0 auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div id="contact-form" class="contact-form">
+        <header>Contact Us</header>
+        <form>
+          <div class="form-row">
+            <div class="field">
+              <label for="first-name">First Name *</label>
+              <input id="first-name" type="text" required />
+              <span class="error hide" id="error-first-name"
+                >First name is required</span
+              >
+            </div>
+            <div class="field">
+              <label for="last-name">Last Name *</label>
+              <input id="last-name" type="text" required />
+              <span class="error hide" id="error-last-name"
+                >Last name is required</span
+              >
+            </div>
+          </div>
+          <label>Email Address *</label>
+          <input id="email-address" type="email" required />
+          <span class="error hide" id="error-email"
+            >Please enter a valid email address.</span
+          >
+
+          <div id="radio-group">
+            <label>Query Type *</label>
+            <div class="radio-options">
+              <label class="radio-option"
+                ><input type="radio" name="query" required /> General
+                Enquiry</label
+              >
+              <label class="radio-option">
+                <input type="radio" name="query" required /> Support Request
+              </label>
+            </div>
+          </div>
+          <span class="error hide" id="error-query"
+            >Please choose a query type</span
+          >
+
+          <div>
+            <label>Message *</label>
+            <textarea id="textarea"></textarea>
+            <label>
+              <input type="checkbox" name="consent" />I consent to being
+              contacted by the team. *
+            </label>
+            <span class="error hide" id="error-consent"
+              >You must consent before submitting.</span
+            >
+
+            <div class="sub-button">
+              <button class="submit-button" type="submit">Submit</button>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <!-- To submit this form, please consent to being contacted Submit Message Sent!
+    Thanks for completing the form. We'll be in touch soon! -->
+
+      <div class="attribution">
+        Challenge by
+        <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a
+        >. Coded by <a href="#">Justin C. Alcendor</a>.
+      </div>
+    </div>
+    <div id="toast"></div>
+    <script src="scipt.js"></script>
+  </body>
+</html>
